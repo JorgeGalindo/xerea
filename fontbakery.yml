@@ -4,9 +4,10 @@ exclude_checks:
   # ď y ť salen aquí como mayúsculas, y la Ď y la Ť llevan el anticircunflejo de siempre.
   # Lowercase code points show capitals, and capital Ď Ť take a regular caron.
   - alt_caron
-  # Los derechos son de una persona, no de un grupo.
-  # The copyright holder is one person.
+  # Los derechos son de una persona. Estas dos piden que sean de «The Xerea Project Authors».
+  # The copyright holder is one person. These two ask for “The Xerea Project Authors”.
   - googlefonts/font_copyright
+  - googlefonts/license/OFL_copyright
   # La familia tiene tres gruesos.
   # The family has three weights: Regular, Medium and Bold.
   - googlefonts/fvar_instances
