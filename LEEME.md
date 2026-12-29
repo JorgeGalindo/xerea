@@ -47,7 +47,7 @@ El dibujo es un programa en Python. Cada letra es una función que recibe un gru
 | `dibujo/rasgos.fea` | Las funciones OpenType |
 | `dibujo/fuente.py` | Junta todo en dos UFO |
 
-Todos los trazos de en medio van en una de dos líneas, a 445 o a 255 unidades de la base, con la mayúscula a 700. La E, la F, el 3, el 5, el 6 y el 8 usan la de arriba. La A, la B, la G, la H, la K, la P, la R, la Y, el 4 y el 9 usan la de abajo. Cualquier letra nueva tiene que seguir esa regla. El resto de las medidas está en [las láminas](https://jorgegalindo.eu/xerea/laminas/), que también se descargan en [PDF](https://jorgegalindo.eu/xerea/laminas/Xerea-laminas.pdf).
+Todos los trazos de en medio van en una de dos líneas, a 445 o a 255 unidades de la base, con la mayúscula a 700. La E, la F, el 3, el 5, el 6 y el 8 usan la de arriba. La A, la B, la G, la H, la K, la P, la R, la Y, el 4 y el 9 usan la de abajo. Cualquier letra nueva tiene que seguir esa regla. El resto de las medidas está en [las láminas](https://jorgegalindo.eu/xerea/laminas/), que también se descargan en [PDF](documentation/Xerea-laminas.pdf).
 
 ## Cómo se construye
 
