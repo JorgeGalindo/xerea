@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Lcaron" format="2">
+  <advance width="303"/>
+  <unicode hex="013D"/>
+  <unicode hex="013E"/>
+  <anchor x="84" y="700" name="top"/>
+  <anchor x="169" y="0" name="bottom"/>
+  <anchor x="169" y="0" name="cedilla"/>
+  <anchor x="228" y="0" name="ogonek"/>
+  <anchor x="200" y="700" name="caron"/>
+  <outline>
+    <component base="L"/>
+    <component base="uni030C.alt" xOffset="200"/>
+  </outline>
+</glyph>

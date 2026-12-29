@@ -1,0 +1,131 @@
+# Los rasgos OpenType de Xerea. El kerning y la posición de los acentos salen de los UFO.
+languagesystem DFLT dflt;
+languagesystem latn dflt;
+languagesystem latn AZE;
+languagesystem latn CAT;
+languagesystem latn CRT;
+languagesystem latn GUA;
+languagesystem latn KAZ;
+languagesystem latn MOL;
+languagesystem latn ROM;
+languagesystem latn TAT;
+languagesystem latn TRK;
+
+@cifras = [zero one two three four five six seven eight nine];
+@cifras_tf = [zero.tf one.tf two.tf three.tf four.tf five.tf six.tf seven.tf eight.tf nine.tf];
+@voladas = [uni2070 uni00B9 uni00B2 uni00B3 uni2074 uni2075 uni2076 uni2077 uni2078 uni2079];
+@bajas = [uni2080 uni2081 uni2082 uni2083 uni2084 uni2085 uni2086 uni2087 uni2088 uni2089];
+@numeradores = [zero.numr one.numr two.numr three.numr four.numr five.numr six.numr seven.numr eight.numr nine.numr];
+@denominadores = [zero.dnom one.dnom two.dnom three.dnom four.dnom five.dnom six.dnom seven.dnom eight.dnom nine.dnom];
+
+# los acentos que en la I se estrechan
+@sobre = [uni0302 tildecomb uni0304 uni0306 uni0308 uni030C];
+@sobre_la_i = [uni0302.i tildecomb.i uni0304.i uni0306.i uni0308.i uni030C.i];
+
+feature aalt {
+    feature ss01;
+    feature ss02;
+    feature ss03;
+    feature zero;
+    feature tnum;
+    feature sups;
+    feature sinf;
+    feature numr;
+    feature dnom;
+    feature ordn;
+} aalt;
+
+# La ele geminada va siempre, también sin marcar el idioma y con las letras separadas.
+feature ccmp {
+    lookup geminada {
+        sub L periodcentered' L by periodcentered.loclCAT;
+    } geminada;
+    lookup acentos_de_la_i {
+        sub [I i] @sobre' by @sobre_la_i;
+    } acentos_de_la_i;
+} ccmp;
+
+feature locl {
+    script latn;
+    language TRK;
+        lookup turco { sub i by i.loclTRK; } turco;
+    language AZE;
+        lookup turco;
+    language CRT;
+        lookup turco;
+    language KAZ;
+        lookup turco;
+    language TAT;
+        lookup turco;
+    language ROM;
+        lookup rumano { sub Scedilla by uni0218; sub Scedilla.ss01 by uni0218.ss01; sub uni0162 by uni021A; } rumano;
+    language MOL;
+        lookup rumano;
+    language GUA;
+        sub Ntilde by Ntilde.ss03;
+} locl;
+
+feature numr { sub @cifras by @numeradores; } numr;
+feature dnom { sub @cifras by @denominadores; } dnom;
+
+# Solo cambia las cifras que tienen una barra al lado, así que se puede activar en todo un texto.
+feature frac {
+    lookup arriba {
+        sub @cifras' @cifras @cifras @cifras @cifras @cifras @cifras slash @cifras by @numeradores;
+        sub @cifras' @cifras @cifras @cifras @cifras @cifras slash @cifras by @numeradores;
+        sub @cifras' @cifras @cifras @cifras @cifras slash @cifras by @numeradores;
+        sub @cifras' @cifras @cifras @cifras slash @cifras by @numeradores;
+        sub @cifras' @cifras @cifras slash @cifras by @numeradores;
+        sub @cifras' @cifras slash @cifras by @numeradores;
+        sub @cifras' slash @cifras by @numeradores;
+    } arriba;
+    lookup barra {
+        sub @numeradores slash' @cifras by fraction;
+    } barra;
+    lookup abajo {
+        sub [fraction @denominadores] @cifras' by @denominadores;
+    } abajo;
+} frac;
+
+feature ordn {
+    sub @cifras A' by ordfeminine;
+    sub @cifras O' by ordmasculine;
+} ordn;
+
+feature sups { sub @cifras by @voladas; } sups;
+feature subs { sub @cifras by @bajas; } subs;
+feature sinf { sub @cifras by @bajas; } sinf;
+
+feature tnum { sub @cifras by @cifras_tf; } tnum;
+feature pnum { sub @cifras_tf by @cifras; } pnum;
+
+feature zero {
+    sub zero by zero.zero;
+    sub zero.tf by zero.tf.zero;
+} zero;
+
+feature ss01 {
+    featureNames {
+        name "Round S";
+        name 3 1 0x0C0A "S redonda";
+    };
+    sub [S Sacute Scaron Scedilla Scircumflex uni0218 uni1E60 uni1E62 dollar]
+     by [S.ss01 Sacute.ss01 Scaron.ss01 Scedilla.ss01 Scircumflex.ss01 uni0218.ss01 uni1E60.ss01 uni1E62.ss01 dollar.ss01];
+} ss01;
+
+feature ss02 {
+    featureNames {
+        name "Crossed W";
+        name 3 1 0x0C0A "W cruzada";
+    };
+    sub [W Wacute Wcircumflex Wdieresis Wgrave]
+     by [W.ss02 Wacute.ss02 Wcircumflex.ss02 Wdieresis.ss02 Wgrave.ss02];
+} ss02;
+
+feature ss03 {
+    featureNames {
+        name "\00D1 with a wavy tilde";
+        name 3 1 0x0C0A "\00D1 con onda";
+    };
+    sub Ntilde by Ntilde.ss03;
+} ss03;

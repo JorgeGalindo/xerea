@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<designspace format="5.0">
+  <axes>
+    <axis tag="wght" name="Weight" minimum="400" maximum="700" default="400">
+      <labelname xml:lang="en">Weight</labelname>
+      <labelname xml:lang="es">Peso</labelname>
+      <map input="400" output="76"/>
+      <map input="500" output="92"/>
+      <map input="700" output="112"/>
+    </axis>
+  </axes>
+  <sources>
+    <source filename="Xerea-Regular.ufo" name="Xerea Regular" familyname="Xerea" stylename="Regular">
+      <lib copy="1"/>
+      <groups copy="1"/>
+      <features copy="1"/>
+      <info copy="1"/>
+      <location>
+        <dimension name="Weight" xvalue="76"/>
+      </location>
+    </source>
+    <source filename="Xerea-Bold.ufo" name="Xerea Bold" familyname="Xerea" stylename="Bold">
+      <location>
+        <dimension name="Weight" xvalue="112"/>
+      </location>
+    </source>
+  </sources>
+  <instances>
+    <instance name="Xerea Regular" familyname="Xerea" stylename="Regular" postscriptfontname="Xerea-Regular" stylemapfamilyname="Xerea" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="76"/>
+      </location>
+    </instance>
+    <instance name="Xerea Medium" familyname="Xerea" stylename="Medium" postscriptfontname="Xerea-Medium" stylemapfamilyname="Xerea Medium" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="92"/>
+      </location>
+    </instance>
+    <instance name="Xerea Bold" familyname="Xerea" stylename="Bold" postscriptfontname="Xerea-Bold" stylemapfamilyname="Xerea" stylemapstylename="bold">
+      <location>
+        <dimension name="Weight" xvalue="112"/>
+      </location>
+    </instance>
+  </instances>
+</designspace>

@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="M" format="2">
+  <advance width="478"/>
+  <unicode hex="004D"/>
+  <unicode hex="006D"/>
+  <anchor x="239" y="700" name="top"/>
+  <anchor x="239" y="0" name="bottom"/>
+  <anchor x="239" y="0" name="cedilla"/>
+  <anchor x="394" y="0" name="ogonek"/>
+  <outline>
+    <contour>
+      <point x="46" y="0" type="line"/>
+      <point x="116" y="0" type="line"/>
+      <point x="116" y="418" type="line"/>
+      <point x="217" y="0" type="line"/>
+      <point x="261" y="0" type="line"/>
+      <point x="362" y="418" type="line"/>
+      <point x="362" y="0" type="line"/>
+      <point x="432" y="0" type="line"/>
+      <point x="432" y="700" type="line"/>
+      <point x="365" y="700" type="line"/>
+      <point x="239" y="178" type="line"/>
+      <point x="113" y="700" type="line"/>
+      <point x="46" y="700" type="line"/>
+    </contour>
+  </outline>
+</glyph>

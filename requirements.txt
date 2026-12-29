@@ -1,0 +1,11 @@
+# para construir
+fontmake>=3.12
+fonttools[ufo,woff,unicode]>=4.60
+ufoLib2>=0.18
+cffsubr>=0.3
+afdko>=5.0
+
+# para probar
+numpy
+uharfbuzz
+fontbakery[googlefonts]>=1.0

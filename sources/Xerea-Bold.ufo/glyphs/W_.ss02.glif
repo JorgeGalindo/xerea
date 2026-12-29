@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="W.ss02" format="2">
+  <advance width="498"/>
+  <anchor x="249" y="700" name="top"/>
+  <anchor x="249" y="0" name="bottom"/>
+  <anchor x="249" y="0" name="cedilla"/>
+  <anchor x="249" y="0" name="ogonek"/>
+  <outline>
+    <contour>
+      <point x="139" y="0" type="line"/>
+      <point x="214" y="0" type="line"/>
+      <point x="338" y="700" type="line"/>
+      <point x="261" y="700" type="line"/>
+      <point x="176" y="184" type="line"/>
+      <point x="91" y="700" type="line"/>
+      <point x="14" y="700" type="line"/>
+    </contour>
+    <contour>
+      <point x="285" y="0" type="line"/>
+      <point x="360" y="0" type="line"/>
+      <point x="484" y="700" type="line"/>
+      <point x="407" y="700" type="line"/>
+      <point x="322" y="184" type="line"/>
+      <point x="237" y="700" type="line"/>
+      <point x="160" y="700" type="line"/>
+    </contour>
+  </outline>
+</glyph>

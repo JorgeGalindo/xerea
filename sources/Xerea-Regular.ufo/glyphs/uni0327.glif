@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni0327" format="2">
+  <unicode hex="0327"/>
+  <anchor x="0" y="0" name="_cedilla"/>
+  <outline>
+    <contour>
+      <point x="-21" y="-3" type="line"/>
+      <point x="-64" y="-153" type="line"/>
+      <point x="-16" y="-153" type="line"/>
+      <point x="39" y="-3" type="line"/>
+    </contour>
+  </outline>
+</glyph>

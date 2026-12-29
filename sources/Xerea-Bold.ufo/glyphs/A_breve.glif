@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Abreve" format="2">
+  <advance width="382"/>
+  <unicode hex="0102"/>
+  <unicode hex="0103"/>
+  <anchor x="191" y="856" name="top"/>
+  <anchor x="191" y="0" name="bottom"/>
+  <anchor x="191" y="0" name="cedilla"/>
+  <anchor x="292" y="0" name="ogonek"/>
+  <outline>
+    <component base="A"/>
+    <component base="uni0306" xOffset="191"/>
+  </outline>
+</glyph>

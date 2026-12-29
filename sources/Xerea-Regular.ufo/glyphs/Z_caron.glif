@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Zcaron" format="2">
+  <advance width="320"/>
+  <unicode hex="017D"/>
+  <unicode hex="017E"/>
+  <anchor x="161" y="850" name="top"/>
+  <anchor x="161" y="0" name="bottom"/>
+  <anchor x="161" y="0" name="cedilla"/>
+  <anchor x="237" y="0" name="ogonek"/>
+  <outline>
+    <component base="Z"/>
+    <component base="uni030C" xOffset="161"/>
+  </outline>
+</glyph>

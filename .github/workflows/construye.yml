@@ -1,0 +1,25 @@
+name: Construye y prueba
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  fuentes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python construye.py
+      - run: python pruebas.py
+      - run: fontbakery check-googlefonts --config fontbakery.yml -C --error-code-on FAIL fonts/ttf/*.ttf
+      - run: fontbakery check-googlefonts --config fontbakery.yml -C --error-code-on FAIL "fonts/variable/Xerea[wght].ttf"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Xerea
+          path: fonts/
