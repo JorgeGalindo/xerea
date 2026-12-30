@@ -14,8 +14,8 @@ Tiene cuatro gruesos y una fuente variable con todos los de en medio.
 
 | Archivo | Qué es |
 |---|---|
-| `fonts/variable/Xerea[wght].ttf` | La variable, de 400 a 700 |
-| `fonts/ttf/` | Regular (Normal), Medium (Media), SemiBold (Semigruesa) y Bold (Gruesa), en TrueType |
+| `fonts/variable/Xerea[wght].ttf` | La variable, de 300 a 700 |
+| `fonts/ttf/` | Light (Fina), Regular (Normal), Medium (Media) y Bold (Gruesa), en TrueType |
 | `fonts/otf/` | Las mismas cuatro en OpenType, con curvas PostScript y hinting |
 | `fonts/webfonts/` | Las cinco en WOFF2. La variable ocupa 21 KB |
 | `sources/` | Los dos dibujos en UFO y el designspace |
@@ -67,7 +67,7 @@ python pruebas.py
 
 `construye.py` dibuja las letras, escribe `sources/` y compila `fonts/`. Tarda unos segundos, y el mismo dibujo da siempre los mismos archivos. Quien prefiera corregir los UFO a mano, en un programa de tipografía, los compila con `python construye.py --desde-ufo`. También se construyen con la herramienta de Google Fonts: `gftools builder sources/config.yaml`.
 
-`pruebas.py` comprueba las lenguas, las funciones OpenType, que no choque ninguna pareja y que los cuatro gruesos casen con la variable. Las fuentes se revisan también con [Fontspector](https://github.com/fonttools/fontspector) y los requisitos de Google Fonts. Se deja fuera una comprobación, `alt_caron`: aquí las minúsculas salen en mayúscula, así que la `ď` y la `ť` llevan el anticircunflejo de la `Ď` y la `Ť`.
+`pruebas.py` comprueba las lenguas, las funciones OpenType, que no choque ninguna pareja y que los cuatro gruesos casen con la variable. Las fuentes se revisan también con [Fontspector](https://github.com/fonttools/fontspector) y los requisitos de Google Fonts. Se deja fuera una comprobación, `alt_caron`: aquí las minúsculas salen en mayúscula, así que la `ď` y la `ť` llevan el anticircunflejo de la `Ď` y la `Ť`. En la variable se dejan fuera otras dos, `fvar_instances` y `compulsory_axis_values`, porque piden una parada con nombre en 600 y Xerea pasa de la Media (500) a la Gruesa (700). `gftools builder` la añade solo.
 
 ## Para colaborar
 

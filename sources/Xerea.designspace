@@ -1,17 +1,17 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <designspace format="5.0">
   <axes>
-    <axis tag="wght" name="Weight" minimum="400" maximum="700" default="400">
+    <axis tag="wght" name="Weight" minimum="300" maximum="700" default="300">
       <labelname xml:lang="en">Weight</labelname>
       <labelname xml:lang="es">Peso</labelname>
-      <map input="400" output="76"/>
-      <map input="500" output="86"/>
-      <map input="600" output="98"/>
+      <map input="300" output="76"/>
+      <map input="400" output="86"/>
+      <map input="500" output="98"/>
       <map input="700" output="112"/>
     </axis>
   </axes>
   <sources>
-    <source filename="Xerea-Regular.ufo" name="Xerea Regular" familyname="Xerea" stylename="Regular">
+    <source filename="Xerea-Light.ufo" name="Xerea Light" familyname="Xerea" stylename="Light">
       <lib copy="1"/>
       <groups copy="1"/>
       <features copy="1"/>
@@ -27,17 +27,17 @@
     </source>
   </sources>
   <instances>
-    <instance name="Xerea Regular" familyname="Xerea" stylename="Regular" filename="instances/Xerea-Regular.ufo" postscriptfontname="Xerea-Regular" stylemapfamilyname="Xerea" stylemapstylename="regular">
+    <instance name="Xerea Light" familyname="Xerea" stylename="Light" filename="instances/Xerea-Light.ufo" postscriptfontname="Xerea-Light" stylemapfamilyname="Xerea Light" stylemapstylename="regular">
       <location>
         <dimension name="Weight" xvalue="76"/>
       </location>
     </instance>
-    <instance name="Xerea Medium" familyname="Xerea" stylename="Medium" filename="instances/Xerea-Medium.ufo" postscriptfontname="Xerea-Medium" stylemapfamilyname="Xerea Medium" stylemapstylename="regular">
+    <instance name="Xerea Regular" familyname="Xerea" stylename="Regular" filename="instances/Xerea-Regular.ufo" postscriptfontname="Xerea-Regular" stylemapfamilyname="Xerea" stylemapstylename="regular">
       <location>
         <dimension name="Weight" xvalue="86"/>
       </location>
     </instance>
-    <instance name="Xerea SemiBold" familyname="Xerea" stylename="SemiBold" filename="instances/Xerea-SemiBold.ufo" postscriptfontname="Xerea-SemiBold" stylemapfamilyname="Xerea SemiBold" stylemapstylename="regular">
+    <instance name="Xerea Medium" familyname="Xerea" stylename="Medium" filename="instances/Xerea-Medium.ufo" postscriptfontname="Xerea-Medium" stylemapfamilyname="Xerea Medium" stylemapstylename="regular">
       <location>
         <dimension name="Weight" xvalue="98"/>
       </location>

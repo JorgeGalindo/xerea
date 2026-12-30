@@ -16,7 +16,7 @@ from fontTools.varLib.instancer import instantiateVariableFont
 
 FUENTES = pathlib.Path(__file__).resolve().parent / "fonts"
 VARIABLE = FUENTES / "variable" / "Xerea[wght].ttf"
-ESTILOS = {"Regular": 400, "Medium": 500, "SemiBold": 600, "Bold": 700}
+ESTILOS = {"Light": 300, "Regular": 400, "Medium": 500, "Bold": 700}
 
 LENGUAS = {
     "castellano": "ABCDEFGHIJKLMNÑOPQRSTUVWXYZÁÉÍÓÚÜ¿?¡!«»—",

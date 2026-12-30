@@ -1,7 +1,7 @@
-"""Las medidas de Xerea, en los dos gruesos que se dibujan: la Normal y la Gruesa.
+"""Las medidas de Xerea, en los dos gruesos que se dibujan: la Fina y la Gruesa.
 
-Todo lo que cambia con el peso está aquí como una pareja (Normal, Gruesa). La Media y la
-Semigruesa salen de mezclar las dos. Las letras de letras.py solo piden estas medidas; no llevan números sueltos de grosor.
+Todo lo que cambia con el peso está aquí como una pareja (Fina, Gruesa). La Normal y la Media
+salen de mezclar las dos. Las letras de letras.py solo piden estas medidas; no llevan números sueltos de grosor.
 """
 ALTO = 700          # la mayúscula
 SOBRA = 9           # lo que las redondas pasan de la línea, arriba y abajo
@@ -9,11 +9,11 @@ LINEA_ALTA = 445    # 64 %: la E, la F, el 3, el 5, el 6, el 8, la & y el €
 LINEA_BAJA = 255    # 36 %: la A, la B, la G, la H, la K, la P, la R, la Y, el 4 y el 9
 CENTRO = 352        # la S, la X, el guion y los demás signos
 ASTA = (76, 112)    # el trazo de pie, que da nombre a los dos gruesos
-MEDIA, SEMIGRUESA = 86, 98      # los de en medio: de un grueso al siguiente el trazo engorda lo mismo, alrededor de un 14 %
+ENMEDIO = (86, 98)  # el de la Normal y el de la Media: de un grueso al siguiente engorda lo mismo, alrededor de un 14 %
 
 
 class Medidas:
-    """peso: 0, la Normal; 1, la Gruesa.
+    """peso: 0, la Fina; 1, la Gruesa.
 
     ancho, asta y brazo multiplican los anchos, los trazos de pie y los tumbados. Sirven para dibujar
     las letras que van en pequeño dentro de un signo, que necesitan más grueso para no verse flacas.
@@ -41,12 +41,12 @@ class Medidas:
         # el punto
         self.pw, self.ph = v(82, 118), v(78, 96)
 
-    def v(self, normal, gruesa):
-        return normal + (gruesa - normal) * self.peso
+    def v(self, fina, gruesa):
+        return fina + (gruesa - fina) * self.peso
 
-    def w(self, normal, gruesa):
+    def w(self, fina, gruesa):
         """Un ancho, que además se estira en las letras pequeñas."""
-        return self.v(normal, gruesa) * self.ancho
+        return self.v(fina, gruesa) * self.ancho
 
     def chica(self, ancho=1.0, asta=1.0, brazo=None):
         return Medidas(self.peso, ancho, asta, asta if brazo is None else brazo)
@@ -63,4 +63,4 @@ class Medidas:
         return -SOBRA, self.ry - SOBRA, self.C - SOBRA, self.C - SOBRA + self.ri
 
 
-NORMAL, GRUESA = Medidas(0.0), Medidas(1.0)
+FINA, GRUESA = Medidas(0.0), Medidas(1.0)

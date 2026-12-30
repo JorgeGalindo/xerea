@@ -17,14 +17,14 @@ from .acentos import ACENTOS
 from .cifras import CIFRAS
 from .latinas import LATINAS, raya_oblicua
 from .letras import ALFABETO, S_redonda, W_cruzada
-from .medidas import ALTO as H, ASTA, CENTRO, GRUESA, MEDIA, NORMAL, SEMIGRUESA, SOBRA
+from .medidas import ALTO as H, ASTA, CENTRO, ENMEDIO, FINA, GRUESA, SOBRA
 from .signos import SIGNOS, _pequena, dolar_redondo
 from .trazo import Trazo
 
-VERSION = "2.100"
+VERSION = "2.200"
 DERECHOS = "Copyright 2026 The Xerea Project Authors (https://github.com/JorgeGalindo/xerea)"   # quiénes son, en AUTHORS.txt
 FAMILIA = "Xerea"
-ESTILOS = [("Regular", 400, ASTA[0]), ("Medium", 500, MEDIA), ("SemiBold", 600, SEMIGRUESA), ("Bold", 700, ASTA[1])]
+ESTILOS = [("Light", 300, ASTA[0]), ("Regular", 400, ENMEDIO[0]), ("Medium", 500, ENMEDIO[1]), ("Bold", 700, ASTA[1])]
 ASCENDENTE, DESCENDENTE = 950, -250          # 1200 en total, con las mayúsculas en el centro
 
 MARCAS = {0x300: "gravecomb", 0x301: "acutecomb", 0x303: "tildecomb", 0x323: "dotbelowcomb"}
@@ -175,7 +175,7 @@ class Pareja:
     """La Regular y la Bold. Todo se pone en las dos, para que siempre casen."""
 
     def __init__(self):
-        self.medidas = (NORMAL, GRUESA)
+        self.medidas = (FINA, GRUESA)
         self.ufos = (ufoLib2.Font(), ufoLib2.Font())
         self.base = {}                                   # de qué letra sale cada glifo, para el kerning
         self.orden = []
@@ -436,7 +436,7 @@ def nombre_de_grupo(k):
 def informacion(u, i, P):
     p, f = P.medidas[i], u.info
     f.familyName, f.styleName = FAMILIA, ESTILOS[-i][0]
-    f.styleMapFamilyName, f.styleMapStyleName = FAMILIA, ("regular", "bold")[i]
+    f.styleMapFamilyName, f.styleMapStyleName = (f"{FAMILIA} {ESTILOS[0][0]}", FAMILIA)[i], ("regular", "bold")[i]
     f.versionMajor, f.versionMinor = (int(x) for x in VERSION.split("."))
     f.unitsPerEm, f.capHeight, f.xHeight = 1000, H, H
     f.ascender, f.descender = ASCENDENTE, DESCENDENTE
@@ -446,9 +446,9 @@ def informacion(u, i, P):
     f.openTypeHheaLineGap = f.openTypeOS2TypoLineGap = 0
     f.openTypeOS2Selection = [7, 8]                      # las alturas son las tipográficas, y la familia solo cambia de grueso
     f.openTypeOS2Type = []                               # se puede incrustar sin límites
-    f.openTypeOS2WeightClass, f.openTypeOS2WidthClass = (400, 700)[i], 3
+    f.openTypeOS2WeightClass, f.openTypeOS2WidthClass = ESTILOS[-i][1], 3
     f.openTypeOS2VendorID = "NONE"
-    f.openTypeOS2Panose = [2, 11, (5, 8)[i], 6, 2, 2, 2, 2, 2, 4]
+    f.openTypeOS2Panose = [2, 11, (3, 8)[i], 6, 2, 2, 2, 2, 2, 4]
     f.openTypeOS2StrikeoutPosition, f.openTypeOS2StrikeoutSize = CENTRO, round(p.B)
     f.postscriptUnderlinePosition, f.postscriptUnderlineThickness = -130, 72   # el mismo en toda la familia
     f.postscriptBlueValues, f.postscriptOtherBlues = [-SOBRA, 0, H, H + SOBRA], []

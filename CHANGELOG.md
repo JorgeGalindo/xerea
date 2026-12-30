@@ -1,5 +1,13 @@
 # Cambios · Changelog
 
+## 2.200 · 30-12-2026
+
+- Los cuatro gruesos se llaman Fina (Light, 300), Normal (Regular, 400), Media (Medium, 500) y Gruesa (Bold, 700). La variable va de 300 a 700.
+- El dibujo no cambia. En la 2.100, esos mismos cuatro se llamaban Normal, Media, Semigruesa y Gruesa.
+- Hay que quitar la versión anterior antes de instalar esta. En un trabajo hecho con la 2.100, para que todo se vea igual, la Normal pasa a Fina, la Media a Normal y la Semigruesa a Media.
+
+*The four weights are now called Light (300), Regular (400), Medium (500) and Bold (700), and the variable font runs from 300 to 700. The drawings are the same: in 2.100 they were called Regular, Medium, SemiBold and Bold. Uninstall the previous version first. To keep the look of a document made with 2.100, change Regular to Light, Medium to Regular and SemiBold to Medium.*
+
 ## 2.100 · 30-12-2026
 
 - Un cuarto grueso, la Semigruesa (SemiBold, 600), con sus archivos sueltos. En la 2.010 solo estaba dentro de la variable.

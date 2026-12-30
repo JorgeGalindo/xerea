@@ -22,8 +22,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       # alt_caron pide otro acento para la ď y la ť, que aquí salen como Ď y Ť · lowercase code points show capitals here
-      - run: fontspector -p googlefonts -x alt_caron --succinct "fonts/variable/Xerea[wght].ttf"
-      # la otra que se quita compara el nombre de la fuente con el de la carpeta «ttf» · it compares the family name with the folder name
+      # las otras dos piden una parada con nombre en 600, y Xerea pasa de la Media a la Gruesa · the other two ask for a named SemiBold (600)
+      - run: fontspector -p googlefonts -x alt_caron -x fvar_instances -x compulsory_axis_values --succinct "fonts/variable/Xerea[wght].ttf"
+      # la que se quita además en las sueltas compara el nombre de la fuente con el de la carpeta «ttf» · it compares the family name with the folder name
       - run: fontspector -p googlefonts -x alt_caron -x dirname_matches_nameid_1 --succinct fonts/ttf/*.ttf
       - uses: actions/upload-artifact@v7
         with:

@@ -7,7 +7,7 @@ haches. Por eso la misma tabla sirve para los dos gruesos.
 Los laterales salen de comparar con otras tipografías condensadas libres. Una curva pide menos aire
 que un asta, y una letra abierta como la L o la T, mucho menos.
 """
-LATERAL = (46, 36)          # el de la H, en la Normal y en la Gruesa
+LATERAL = (46, 36)          # el de la H, en la Fina y en la Gruesa
 HUECO = (92, 72)            # entre dos haches
 
 RECTA, REDONDA = 100, 88
