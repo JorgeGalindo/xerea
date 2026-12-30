@@ -1,5 +1,12 @@
 # Cambios · Changelog
 
+## 2.201 · 30-12-2026
+
+- Vuelven los archivos, los nombres en inglés y los números de la 2.100: Regular (400), Medium (500), SemiBold (600) y Bold (700). La 2.200 los había cambiado sin necesidad. Quien se la haya bajado tiene que quitarla antes de instalar esta.
+- En español, los cuatro gruesos se llaman Fina, Normal, Media y Gruesa.
+
+*Back to the files, English names and numbers of 2.100: Regular (400), Medium (500), SemiBold (600) and Bold (700). Version 2.200 had changed them for no good reason; if you installed it, remove it first. Only the Spanish names are new: Fina, Normal, Media and Gruesa.*
+
 ## 2.200 · 30-12-2026
 
 - Los cuatro gruesos se llaman Fina (Light, 300), Normal (Regular, 400), Media (Medium, 500) y Gruesa (Bold, 700). La variable va de 300 a 700.

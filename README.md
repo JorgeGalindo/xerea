@@ -6,7 +6,7 @@
 
 Xerea is a free, open-source, all-caps typeface drawn from the blue ceramic street plates of València. It comes from the letter with a round A, the most common one: 33 of the 53 plates we photographed carry it. La Xerea is one of the neighbourhoods of the old town.
 
-It has four weights, from Light to Bold, and a variable font that covers everything in between.
+It has four weights, from Regular to Bold, and a variable font that covers everything in between.
 
 **Made with AI.** Claude, Anthropic’s AI model, wrote the program that draws and spaces the letters. Jorge Galindo took the photographs and made the main design decisions.
 
@@ -14,8 +14,8 @@ It has four weights, from Light to Bold, and a variable font that covers everyth
 
 | File | Contents |
 |---|---|
-| `fonts/variable/Xerea[wght].ttf` | Variable font, 300 to 700 |
-| `fonts/ttf/` | Light, Regular, Medium and Bold, TrueType |
+| `fonts/variable/Xerea[wght].ttf` | Variable font, 400 to 700 |
+| `fonts/ttf/` | Regular, Medium, SemiBold and Bold, TrueType |
 | `fonts/otf/` | The same four in OpenType, with PostScript curves and hinting |
 | `fonts/webfonts/` | All five in WOFF2. The variable font is 21 KB |
 | `sources/` | Two UFO masters and the designspace |
@@ -69,7 +69,7 @@ python pruebas.py
 
 `construye.py` draws the letters, writes `sources/` and builds `fonts/`. It takes a few seconds, and the same drawing always gives the same files. If you prefer to edit the UFOs by hand in a font editor, build them with `python construye.py --desde-ufo`. They also build with Google Fonts’ own tool: `gftools builder sources/config.yaml`.
 
-`pruebas.py` checks language coverage, OpenType features, collisions between letters, and that the static fonts match the variable one. The fonts are also checked with [Fontspector](https://github.com/fonttools/fontspector) and the Google Fonts profile. One check is left out, `alt_caron`: lowercase code points give capitals here, so `ď` and `ť` take the regular caron of `Ď` and `Ť`. Two more are left out for the variable font, `fvar_instances` and `compulsory_axis_values`, because they ask for a named SemiBold (600) and Xerea goes from Medium (500) to Bold (700). `gftools builder` adds that name by itself.
+`pruebas.py` checks language coverage, OpenType features, collisions between letters, and that the static fonts match the variable one. The fonts are also checked with [Fontspector](https://github.com/fonttools/fontspector) and the Google Fonts profile. One check is left out, `alt_caron`: lowercase code points give capitals here, so `ď` and `ť` take the regular caron of `Ď` and `Ť`.
 
 ## Contributing
 

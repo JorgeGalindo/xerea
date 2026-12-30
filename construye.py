@@ -28,8 +28,8 @@ AQUI = pathlib.Path(__file__).resolve().parent
 FUENTES, SALIDA = AQUI / "sources", AQUI / "fonts"
 DESIGNSPACE = FUENTES / "Xerea.designspace"
 ES, EN = 0x0C0A, 0x0409
-EN_ESPANOL = {"Light": "Fina", "Regular": "Normal", "Medium": "Media", "Bold": "Gruesa"}
-PESOS = {"Light": 300, "Regular": 400, "Medium": 500, "Bold": 700}
+EN_ESPANOL = {"Regular": "Fina", "Medium": "Normal", "SemiBold": "Media", "Bold": "Gruesa"}
+PESOS = {"Regular": 400, "Medium": 500, "SemiBold": 600, "Bold": 700}
 IDIOMAS = "Latn"
 
 
@@ -39,7 +39,7 @@ def dibujar():
     rasgos = (AQUI / "dibujo" / "rasgos.fea").read_text()
     FUENTES.mkdir(exist_ok=True)
     doc = DesignSpaceDocument()
-    eje = AxisDescriptor(tag="wght", name="Weight", minimum=300, default=300, maximum=700,
+    eje = AxisDescriptor(tag="wght", name="Weight", minimum=400, default=400, maximum=700,
                          map=[(peso, asta) for _, peso, asta in fuente.ESTILOS])
     eje.labelNames = {"en": "Weight", "es": "Peso"}
     doc.addAxis(eje)
@@ -85,19 +85,20 @@ def ajustar(ruta):
 
 
 # ---- lo que fontmake no escribe
-def nombres(f, estilo):
+def nombres(f, estilo, variable):
     """Los nombres en español, al lado de los ingleses."""
     n, es = f["name"], EN_ESPANOL[estilo]
     pon = lambda texto, i: n.setName(texto, i, 3, 1, ES)
-    if estilo in ("Light", "Medium"):                    # en los programas viejos cada una es una familia aparte
+    if estilo in ("Medium", "SemiBold") and not variable:   # en los programas viejos cada una es una familia aparte
         pon(f"Xerea {es}", 1)
         pon("Normal", 2)
         pon("Xerea", 16)
         pon(es, 17)
+        pon(f"Xerea {es}", 4)
     else:
         pon("Xerea", 1)
         pon(es, 2)
-    pon(f"Xerea {es}", 4)
+        pon(f"Xerea {es}", 4)
     n.setName(f"Xerea {estilo}", 4, 3, 1, EN)
     for r in list(n.names):                              # los de Mac OS 9 ya no hacen falta
         if r.platformID == 1:
@@ -108,15 +109,14 @@ def ejes(f):
     """STAT y los nombres de los gruesos de la variable, en los dos idiomas."""
     valor = lambda estilo, **k: dict(value=PESOS[estilo], name={"en": estilo, "es": EN_ESPANOL[estilo]}, **k)
     buildStatTable(f, [dict(tag="wght", name={"en": "Weight", "es": "Peso"}, ordering=0, values=[
-        valor("Light"), valor("Regular", flags=2, linkedValue=700), valor("Medium"), valor("Bold")])], elidedFallbackName=2, macNames=False)
+        valor("Regular", flags=2, linkedValue=700), valor("Medium"), valor("SemiBold"), valor("Bold")])], elidedFallbackName=2, macNames=False)
     if "fvar" in f:
         n = f["name"]
         f["fvar"].axes[0].axisNameID = n.addMultilingualName({"en": "Weight", "es": "Peso"}, ttFont=f, mac=False)
         for x, estilo in zip(f["fvar"].instances, PESOS, strict=True):
-            sale = estilo == "Light"                     # la que se ve donde no entienden las variables
-            x.subfamilyNameID = 17 if sale else n.addMultilingualName(
+            x.subfamilyNameID = 2 if estilo == "Regular" else n.addMultilingualName(
                 {"en": estilo, "es": EN_ESPANOL[estilo]}, ttFont=f, mac=False, minNameID=256)
-            x.postscriptNameID = 6 if sale else n.addMultilingualName({"en": f"Xerea-{estilo}"}, ttFont=f, mac=False, minNameID=256)
+            x.postscriptNameID = 6 if estilo == "Regular" else n.addMultilingualName({"en": f"Xerea-{estilo}"}, ttFont=f, mac=False, minNameID=256)
         n.setName("Xerea", 25, 3, 1, EN)
         for r in n.names:                                # fontTools pone el código de español de antes, que Windows no usa
             r.langID = ES if r.langID == 0x040A else r.langID
@@ -147,7 +147,7 @@ def solapes(f):
     """Las piezas que se pisan siguen sueltas en la variable y en las letras con cedilla u ogonek. Esta
     marca hace que se pinten como una."""
     glifos = f["glyf"]
-    pesos = [f.getGlyphSet(location={"wght": w}) for w in (300, 700)] if "fvar" in f else [f.getGlyphSet()]
+    pesos = [f.getGlyphSet(location={"wght": w}) for w in (400, 700)] if "fvar" in f else [f.getGlyphSet()]
     for n in f.getGlyphOrder():
         g = glifos[n]
         if not any(se_pisa(p, n) for p in pesos):
@@ -160,8 +160,7 @@ def solapes(f):
 
 def acabar(origen, destino, estilo, variable=False):
     f = TTFont(origen)
-    nombres(f, estilo)
-    f["OS/2"].panose.bWeight = {"Light": 3, "Regular": 5, "Medium": 6, "Bold": 8}[estilo]
+    nombres(f, estilo, variable)
     if variable:
         ejes(f)
     if "glyf" in f:
@@ -198,7 +197,7 @@ def main():
         with concurrent.futures.ThreadPoolExecutor() as ex:
             list(ex.map(ajustar, sorted((tmp / "otf").glob("*.otf"))))
         shutil.rmtree(SALIDA, ignore_errors=True)
-        acabar(tmp / "Xerea[wght].ttf", SALIDA / "variable" / "Xerea[wght].ttf", "Light", True)
+        acabar(tmp / "Xerea[wght].ttf", SALIDA / "variable" / "Xerea[wght].ttf", "Regular", True)
         for estilo in PESOS:
             for t in ("ttf", "otf"):
                 acabar(tmp / t / f"Xerea-{estilo}.{t}", SALIDA / t / f"Xerea-{estilo}.{t}", estilo)
