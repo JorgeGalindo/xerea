@@ -6,23 +6,25 @@
 
 Xerea is a free, open-source, all-caps typeface drawn from the blue ceramic street plates of València. It comes from the letter with a round A, the most common one: 33 of the 53 plates we photographed carry it. La Xerea is one of the neighbourhoods of the old town.
 
-It has three weights and a variable font that covers everything in between.
+It has three weights and a variable font that covers everything in between. The variable font also has a named SemiBold (600), so that no step of the usual scale is missing.
+
+![The three weights, the alphabet and the figures](documentation/muestra.png)
 
 | File | Contents |
 |---|---|
 | `fonts/variable/Xerea[wght].ttf` | Variable font, 400 to 700 |
 | `fonts/ttf/` | Regular, Medium and Bold, TrueType |
 | `fonts/otf/` | Regular, Medium and Bold, OpenType with PostScript curves and hinting |
-| `fonts/webfonts/` | All four in WOFF2. The variable font is 20 KB |
+| `fonts/webfonts/` | All four in WOFF2. The variable font is 21 KB |
 | `sources/` | Two UFO masters and the designspace |
 
 To install it, use only one of `fonts/ttf/`, `fonts/otf/` or `fonts/variable/`. They share the same name.
 
 ## What is in it
 
-- 436 glyphs and 585 characters. Lowercase code points give capitals.
+- 438 glyphs and 588 characters. Lowercase code points give capitals.
 - 667 languages, as counted by [Shaperglot](https://github.com/googlefonts/shaperglot). Among them are every official language of the European Union written in the Latin alphabet, Guarani, Quechua, Aymara, Hausa, Yoruba and Bambara. All the languages of Spain can be written with it.
-- Ten arrows, mathematical signs and eleven currency signs.
+- Ten arrows, mathematical signs and twelve currency signs.
 
 | OpenType feature | What it does |
 |---|---|
@@ -63,9 +65,9 @@ python construye.py
 python pruebas.py
 ```
 
-`construye.py` draws the letters, writes `sources/` and builds `fonts/`. It takes a few seconds, and the same drawing always gives the same files. If you prefer to edit the UFOs by hand in a font editor, build them with `python construye.py --desde-ufo`.
+`construye.py` draws the letters, writes `sources/` and builds `fonts/`. It takes a few seconds, and the same drawing always gives the same files. If you prefer to edit the UFOs by hand in a font editor, build them with `python construye.py --desde-ufo`. They also build with Google Fonts’ own tool: `gftools builder sources/config.yaml`.
 
-`pruebas.py` checks language coverage, OpenType features, collisions between letters, and that the static fonts match the variable one. The fonts are also checked with [Font Bakery](https://github.com/fonttools/fontbakery), and `fontbakery.yml` gives the reason for each check that is left out.
+`pruebas.py` checks language coverage, OpenType features, collisions between letters, and that the static fonts match the variable one. The fonts are also checked with [Fontspector](https://github.com/fonttools/fontspector) and the Google Fonts profile. One check is left out, `alt_caron`: lowercase code points give capitals here, so `ď` and `ť` take the regular caron of `Ď` and `Ť`.
 
 ## Contributing
 
@@ -73,6 +75,8 @@ Corrections are welcome, as an issue or as a pull request. Changes to the outlin
 
 ## Licence
 
-Copyright 2026 Jorge Galindo. [SIL Open Font License 1.1](OFL.txt), with no reserved font name. You can use Xerea in any work, including commercial work, and you can modify it and share it under the same licence. The programs in this repository have the same licence.
+Copyright 2026 The Xerea Project Authors (https://github.com/JorgeGalindo/xerea). The authors are listed in [AUTHORS.txt](AUTHORS.txt).
 
-Designed by Jorge Galindo with Claude. València, December 2026.
+This Font Software is licensed under the [SIL Open Font License, Version 1.1](OFL.txt), with no reserved font name. You can use Xerea in any work, including commercial work, and you can modify it and share it under the same licence. The programs in this repository have the same licence.
+
+Designed by Jorge Galindo with Claude, Anthropic’s AI model, which wrote the program that draws the letters. València, December 2026.

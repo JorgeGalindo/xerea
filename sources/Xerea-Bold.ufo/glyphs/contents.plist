@@ -782,6 +782,8 @@
     <string>uni200A_.glif</string>
     <key>uni2016</key>
     <string>uni2016.glif</string>
+    <key>uni2028</key>
+    <string>uni2028.glif</string>
     <key>uni202F</key>
     <string>uni202F_.glif</string>
     <key>uni2070</key>
@@ -826,6 +828,8 @@
     <string>uni20B_1.glif</string>
     <key>uni20B2</key>
     <string>uni20B_2.glif</string>
+    <key>uni20B9</key>
+    <string>uni20B_9.glif</string>
     <key>uni20BD</key>
     <string>uni20B_D_.glif</string>
     <key>uni20BF</key>

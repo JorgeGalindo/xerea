@@ -18,8 +18,13 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python construye.py
       - run: python pruebas.py
-      - run: fontbakery check-googlefonts --config fontbakery.yml -C --error-code-on FAIL fonts/ttf/*.ttf
-      - run: fontbakery check-googlefonts --config fontbakery.yml -C --error-code-on FAIL "fonts/variable/Xerea[wght].ttf"
+      - uses: fonttools/setup-fontspector@main
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # alt_caron pide otro acento para la ď y la ť, que aquí salen como Ď y Ť · lowercase code points show capitals here
+      - run: fontspector -p googlefonts -x alt_caron --succinct "fonts/variable/Xerea[wght].ttf"
+      # la otra que se quita compara el nombre de la fuente con el de la carpeta «ttf» · it compares the family name with the folder name
+      - run: fontspector -p googlefonts -x alt_caron -x dirname_matches_nameid_1 --succinct fonts/ttf/*.ttf
       - uses: actions/upload-artifact@v7
         with:
           name: Xerea

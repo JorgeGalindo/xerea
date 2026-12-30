@@ -21,10 +21,11 @@ from .medidas import ALTO as H, ASTA, CENTRO, GRUESA, MEDIA, NORMAL, SOBRA
 from .signos import SIGNOS, _pequena, dolar_redondo
 from .trazo import Trazo
 
-VERSION = "2.000"
-DERECHOS = "Copyright 2026 Jorge Galindo"
+VERSION = "2.010"
+DERECHOS = "Copyright 2026 The Xerea Project Authors (https://github.com/JorgeGalindo/xerea)"   # quiénes son, en AUTHORS.txt
 FAMILIA = "Xerea"
-ESTILOS = [("Regular", 400, ASTA[0]), ("Medium", 500, MEDIA), ("Bold", 700, ASTA[1])]
+# Los gruesos que se eligieron son tres. El 600 es una parada más de la variable, porque Google Fonts las pide todas.
+ESTILOS = [("Regular", 400, ASTA[0]), ("Medium", 500, MEDIA), ("SemiBold", 600, (MEDIA + ASTA[1]) / 2), ("Bold", 700, ASTA[1])]
 ASCENDENTE, DESCENDENTE = 950, -250          # 1200 en total, con las mayúsculas en el centro
 
 MARCAS = {0x300: "gravecomb", 0x301: "acutecomb", 0x303: "tildecomb", 0x323: "dotbelowcomb"}
@@ -402,6 +403,7 @@ def construir():
     # más espacios
     for u_, ancho in ((0x2002, 500), (0x2003, 1000), (0x2009, 90), (0x200A, 40), (0x202F, 90)):
         P.dibuja(f"uni{u_:04X}", vacio, unicodes=[u_], avance=lambda p, a=ancho: a)
+    P.dibuja("uni2028", vacio, unicodes=[0x2028, 0x2029], avance=lambda p: 0)   # los saltos de línea y de párrafo
     P.dibuja("uni2007", vacio, unicodes=[0x2007], avance=lambda p: tabla(round(p.peso)))
     P.dibuja("uni2008", vacio, unicodes=[0x2008], avance=lambda p: ufos[round(p.peso)]["period"].width)
 
@@ -434,7 +436,7 @@ def nombre_de_grupo(k):
 
 def informacion(u, i, P):
     p, f = P.medidas[i], u.info
-    f.familyName, f.styleName = FAMILIA, ESTILOS[2 * i][0]
+    f.familyName, f.styleName = FAMILIA, ESTILOS[-i][0]
     f.styleMapFamilyName, f.styleMapStyleName = FAMILIA, ("regular", "bold")[i]
     f.versionMajor, f.versionMinor = (int(x) for x in VERSION.split("."))
     f.unitsPerEm, f.capHeight, f.xHeight = 1000, H, H
@@ -443,7 +445,7 @@ def informacion(u, i, P):
     f.openTypeHheaDescender = f.openTypeOS2TypoDescender = DESCENDENTE
     f.openTypeOS2WinDescent = -DESCENDENTE
     f.openTypeHheaLineGap = f.openTypeOS2TypoLineGap = 0
-    f.openTypeOS2Selection = [7]                         # que las alturas sean las tipográficas
+    f.openTypeOS2Selection = [7, 8]                      # las alturas son las tipográficas, y la familia solo cambia de grueso
     f.openTypeOS2Type = []                               # se puede incrustar sin límites
     f.openTypeOS2WeightClass, f.openTypeOS2WidthClass = (400, 700)[i], 3
     f.openTypeOS2VendorID = "NONE"

@@ -30,7 +30,7 @@ LENGUAS = {
     "hausa, bambara, fula, yoruba e igbo": "ƁƊƘƳƝƐƆẸỌṢỊỤṄ",
 }
 CIFRAS = "0123456789"
-SIGNOS = "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~¡¢£¥¦§¨©ª«¬®¯°±´¶·¸º»¿×÷–—‘’‚“”„†‡•…‰‹›€₿™−≈≠≤≥←↑→↓↗↘↙↖½¼¾"
+SIGNOS = "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~¡¢£¥¦§¨©ª«¬®¯°±´¶·¸º»¿×÷–—‘’‚“”„†‡•…‰‹›€₹₿™−≈≠≤≥←↑→↓↗↘↙↖½¼¾"
 CERCA = 7                                                # lo mínimo entre dos letras, en unidades de la fuente
 fallos = []
 
@@ -128,16 +128,20 @@ def parejas(F, nombre):
 def datos(f, nombre):
     n = f["name"]
     afirma("Open Font License" in n.getDebugName(13) and n.getDebugName(14) == "https://openfontlicense.org", f"{nombre}: licencia")
+    afirma(n.getDebugName(0) == (FUENTES.parent / "OFL.txt").read_text().splitlines()[0], f"{nombre}: los derechos no son los de OFL.txt")
     afirma(f["OS/2"].fsType == 0, f"{nombre}: no deja incrustarla")
     h, o = f["hhea"], f["OS/2"]
     afirma((h.ascent, h.descent, h.lineGap) == (o.sTypoAscender, o.sTypoDescender, o.sTypoLineGap) == (950, -250, 0), f"{nombre}: alturas de línea")
-    con_dibujo = [g for g in f["glyf"].glyphs.values() if getattr(g, "numberOfContours", 0)]
+    con_dibujo = [g for g in (f["glyf"][x] for x in f.getGlyphOrder()) if g.numberOfContours]
     afirma(max(g.yMax for g in con_dibujo) <= o.usWinAscent, f"{nombre}: algo se sale del renglón por arriba")
     afirma(min(g.yMin for g in con_dibujo) >= -o.usWinDescent, f"{nombre}: algo se sale del renglón por abajo")
 
 
 def main():
     variable = FUENTES / "variable" / "Xerea[wght].ttf"
+    paradas = [i.coordinates["wght"] for i in TTFont(variable)["fvar"].instances]
+    afirma(paradas == [400, 500, 600, 700], f"variable: las paradas son {paradas}")
+    datos(TTFont(variable), "variable")
     for estilo, peso in ESTILOS.items():
         ruta = FUENTES / "ttf" / f"Xerea-{estilo}.ttf"
         f = TTFont(ruta)

@@ -1,2 +1,3 @@
-# Quien tiene los derechos de Xerea · Copyright holders
-Jorge Galindo
+# Quien tiene los derechos de Xerea. Son «The Xerea Project Authors» de la licencia.
+# Copyright holders of Xerea: the “Xerea Project Authors” named in the licence.
+Jorge Galindo <https://jorgegalindo.eu>

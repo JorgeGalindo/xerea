@@ -6,23 +6,25 @@
 
 Xerea es una tipografía libre de mayúsculas, sacada de las placas azules de cerámica de las calles de València. Sale de la letra de A redonda, la más repetida: la llevan 33 de las 53 placas que fotografiamos. La Xerea es un barrio de Ciutat Vella.
 
-Tiene tres gruesos y una fuente variable con todos los de en medio.
+Tiene tres gruesos y una fuente variable con todos los de en medio. La variable lleva además una parada en el 600, la Semigruesa, para que no falte ningún paso de la escala habitual.
+
+![Los tres gruesos, el abecedario y las cifras](documentation/muestra.png)
 
 | Archivo | Qué es |
 |---|---|
 | `fonts/variable/Xerea[wght].ttf` | La variable, de 400 a 700 |
 | `fonts/ttf/` | Regular (Normal), Medium (Media) y Bold (Gruesa), en TrueType |
 | `fonts/otf/` | Las mismas en OpenType, con curvas PostScript y hinting |
-| `fonts/webfonts/` | Las cuatro en WOFF2. La variable ocupa 20 KB |
+| `fonts/webfonts/` | Las cuatro en WOFF2. La variable ocupa 21 KB |
 | `sources/` | Los dos dibujos en UFO y el designspace |
 
 Para instalarla basta con una de las tres carpetas, `fonts/ttf/`, `fonts/otf/` o `fonts/variable/`. Las fuentes se llaman igual en las tres, así que no hay que instalar más de una.
 
 ## Qué trae
 
-- 436 dibujos y 585 caracteres. Las minúsculas salen en mayúscula.
+- 438 dibujos y 588 caracteres. Las minúsculas salen en mayúscula.
 - 667 lenguas, según [Shaperglot](https://github.com/googlefonts/shaperglot). Entre ellas están todas las oficiales de la Unión Europea que se escriben con el alfabeto latino, el guaraní, el quechua, el aimara, el hausa, el yoruba y el bambara. También se pueden escribir todas las de España.
-- Diez flechas, signos matemáticos y once monedas.
+- Diez flechas, signos matemáticos y doce monedas.
 
 | Función OpenType | Qué hace |
 |---|---|
@@ -61,9 +63,9 @@ python construye.py
 python pruebas.py
 ```
 
-`construye.py` dibuja las letras, escribe `sources/` y compila `fonts/`. Tarda unos segundos, y el mismo dibujo da siempre los mismos archivos. Quien prefiera corregir los UFO a mano, en un programa de tipografía, los compila con `python construye.py --desde-ufo`.
+`construye.py` dibuja las letras, escribe `sources/` y compila `fonts/`. Tarda unos segundos, y el mismo dibujo da siempre los mismos archivos. Quien prefiera corregir los UFO a mano, en un programa de tipografía, los compila con `python construye.py --desde-ufo`. También se construyen con la herramienta de Google Fonts: `gftools builder sources/config.yaml`.
 
-`pruebas.py` comprueba las lenguas, las funciones OpenType, que no choque ninguna pareja y que los tres gruesos casen con la variable. Las fuentes se revisan también con [Font Bakery](https://github.com/fonttools/fontbakery), y `fontbakery.yml` da la razón de cada comprobación que se deja fuera.
+`pruebas.py` comprueba las lenguas, las funciones OpenType, que no choque ninguna pareja y que los tres gruesos casen con la variable. Las fuentes se revisan también con [Fontspector](https://github.com/fonttools/fontspector) y los requisitos de Google Fonts. Se deja fuera una comprobación, `alt_caron`: aquí las minúsculas salen en mayúscula, así que la `ď` y la `ť` llevan el anticircunflejo de la `Ď` y la `Ť`.
 
 ## Para colaborar
 
@@ -71,6 +73,8 @@ Se agradecen las correcciones, como aviso o como propuesta de cambio. Las del di
 
 ## Licencia
 
-Copyright 2026 Jorge Galindo. [SIL Open Font License 1.1](OFL.txt), sin nombre reservado. Se puede usar en cualquier trabajo, también comercial, y se puede modificar y compartir con la misma licencia. Los programas de este repositorio llevan la misma.
+Copyright 2026 The Xerea Project Authors (https://github.com/JorgeGalindo/xerea). Los autores están en [AUTHORS.txt](AUTHORS.txt).
+
+[SIL Open Font License 1.1](OFL.txt), sin nombre reservado. Se puede usar en cualquier trabajo, también comercial, y se puede modificar y compartir con la misma licencia. Los programas de este repositorio llevan la misma.
 
 Hecha por Jorge Galindo con Claude. València, diciembre de 2026.

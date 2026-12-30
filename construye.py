@@ -1,7 +1,7 @@
 """Construye Xerea: python construye.py
 
 1. Dibuja las letras y guarda los UFO y el designspace en sources/.
-2. Compila con fontmake la fuente variable y los tres gruesos, y pone el hinting de los OTF.
+2. Compila con fontmake la fuente variable y los tres gruesos sueltos, y pone el hinting de los OTF.
 3. Pone los nombres en los dos idiomas y las tablas que fontmake no escribe.
 4. Guarda TTF, OTF y WOFF2 en fonts/.
 
@@ -18,6 +18,7 @@ import sys
 import tempfile
 
 import cffsubr
+import pathops
 from fontTools.designspaceLib import AxisDescriptor, DesignSpaceDocument, InstanceDescriptor, SourceDescriptor
 from fontTools.otlLib.builder import buildStatTable
 from fontTools.ttLib import TTFont, newTable
@@ -27,8 +28,9 @@ AQUI = pathlib.Path(__file__).resolve().parent
 FUENTES, SALIDA = AQUI / "sources", AQUI / "fonts"
 DESIGNSPACE = FUENTES / "Xerea.designspace"
 ES, EN = 0x0C0A, 0x0409
-EN_ESPANOL = {"Regular": "Normal", "Medium": "Media", "Bold": "Gruesa"}
-PESOS = {"Regular": 400, "Medium": 500, "Bold": 700}
+EN_ESPANOL = {"Regular": "Normal", "Medium": "Media", "SemiBold": "Semigruesa", "Bold": "Gruesa"}
+PESOS = {"Regular": 400, "Medium": 500, "SemiBold": 600, "Bold": 700}
+SUELTAS = ("Regular", "Medium", "Bold")                  # la SemiBold va solo dentro de la variable
 IDIOMAS = "Latn"
 
 
@@ -43,7 +45,7 @@ def dibujar():
     eje.labelNames = {"en": "Weight", "es": "Peso"}
     doc.addAxis(eje)
     for i, u in enumerate(P.ufos):
-        estilo, _, asta = fuente.ESTILOS[2 * i]
+        estilo, _, asta = fuente.ESTILOS[-i]
         ruta = FUENTES / f"Xerea-{estilo}.ufo"
         u.features.text = rasgos
         u.save(ruta, overwrite=True)
@@ -51,18 +53,20 @@ def dibujar():
                                        location={"Weight": asta}, copyInfo=i == 0, copyFeatures=i == 0, copyGroups=i == 0, copyLib=i == 0))
     for estilo, _, asta in fuente.ESTILOS:
         doc.addInstance(InstanceDescriptor(
-            familyName="Xerea", styleName=estilo, name=f"Xerea {estilo}", postScriptFontName=f"Xerea-{estilo}", location={"Weight": asta},
-            styleMapFamilyName="Xerea Medium" if estilo == "Medium" else "Xerea", styleMapStyleName="bold" if estilo == "Bold" else "regular"))
+            familyName="Xerea", styleName=estilo, name=f"Xerea {estilo}", postScriptFontName=f"Xerea-{estilo}",
+            filename=f"instances/Xerea-{estilo}.ufo", location={"Weight": asta},       # el archivo solo lo hace gftools
+            styleMapFamilyName="Xerea" if estilo in ("Regular", "Bold") else f"Xerea {estilo}", styleMapStyleName="bold" if estilo == "Bold" else "regular"))
     doc.write(DESIGNSPACE)
 
 
 def compilar(tmp):
     """La variable, los TTF y los OTF, a la vez."""
     base = [sys.executable, "-m", "fontmake", "-m", str(DESIGNSPACE), "--no-production-names", "--flatten-components", "--conversion-error", "0.0005"]
+    sueltas = f"Xerea ({'|'.join(SUELTAS)})"
     tareas = [
         base + ["-o", "variable", "--output-path", str(tmp / "Xerea[wght].ttf")],
-        base + ["-o", "ttf", "-i", "--output-dir", str(tmp / "ttf")],
-        base + ["-o", "otf", "-i", "--output-dir", str(tmp / "otf"), "--optimize-cff", "1"],
+        base + ["-o", "ttf", "-i", sueltas, "--output-dir", str(tmp / "ttf")],
+        base + ["-o", "otf", "-i", sueltas, "--output-dir", str(tmp / "otf"), "--optimize-cff", "1"],
     ]
     def corre(t):
         r = subprocess.run(t, capture_output=True, text=True, cwd=tmp)
@@ -107,7 +111,7 @@ def ejes(f):
     """STAT y los nombres de los gruesos de la variable, en los dos idiomas."""
     valor = lambda estilo, **k: dict(value=PESOS[estilo], name={"en": estilo, "es": EN_ESPANOL[estilo]}, **k)
     buildStatTable(f, [dict(tag="wght", name={"en": "Weight", "es": "Peso"}, ordering=0, values=[
-        valor("Regular", flags=2, linkedValue=700), valor("Medium"), valor("Bold")])], elidedFallbackName=2, macNames=False)
+        valor("Regular", flags=2, linkedValue=700), valor("Medium"), valor("SemiBold"), valor("Bold")])], elidedFallbackName=2, macNames=False)
     if "fvar" in f:
         n = f["name"]
         f["fvar"].axes[0].axisNameID = n.addMultilingualName({"en": "Weight", "es": "Peso"}, ttFont=f, mac=False)
@@ -116,6 +120,8 @@ def ejes(f):
                 {"en": estilo, "es": EN_ESPANOL[estilo]}, ttFont=f, mac=False, minNameID=256)
             x.postscriptNameID = 6 if estilo == "Regular" else n.addMultilingualName({"en": f"Xerea-{estilo}"}, ttFont=f, mac=False, minNameID=256)
         n.setName("Xerea", 25, 3, 1, EN)
+        for r in n.names:                                # fontTools pone el código de español de antes, que Windows no usa
+            r.langID = ES if r.langID == 0x040A else r.langID
 
 
 def pantalla(f):
@@ -130,14 +136,27 @@ def pantalla(f):
     f["head"].flags |= 1 << 3                            # el tamaño, en píxeles enteros
 
 
+def se_pisa(glifos, n):
+    """Si las piezas de un dibujo se pisan: juntas ocupan menos que por separado."""
+    suelto = pathops.Path()
+    glifos[n].draw(suelto.getPen(glyphSet=glifos))
+    junto = pathops.Path(suelto)
+    junto.simplify()
+    return abs(suelto.area - junto.area) > 1
+
+
 def solapes(f):
-    """En la variable las piezas que se pisan siguen sueltas. Esta marca hace que se pinten como una."""
+    """Las piezas que se pisan siguen sueltas en la variable y en las letras con cedilla u ogonek. Esta
+    marca hace que se pinten como una."""
     glifos = f["glyf"]
+    pesos = [f.getGlyphSet(location={"wght": w}) for w in (400, 700)] if "fvar" in f else [f.getGlyphSet()]
     for n in f.getGlyphOrder():
         g = glifos[n]
+        if not any(se_pisa(p, n) for p in pesos):
+            continue
         if g.isComposite():
             g.components[0].flags |= 0x0400
-        elif g.numberOfContours > 1:
+        else:
             g.flags[0] |= 0x40
 
 
@@ -145,9 +164,9 @@ def acabar(origen, destino, estilo, variable=False):
     f = TTFont(origen)
     nombres(f, estilo, variable)
     if variable:
-        solapes(f)
         ejes(f)
     if "glyf" in f:
+        solapes(f)
         pantalla(f)
     else:
         cffsubr.subroutinize(f)                          # los trozos que se repiten se guardan una vez
@@ -181,7 +200,7 @@ def main():
             list(ex.map(ajustar, sorted((tmp / "otf").glob("*.otf"))))
         shutil.rmtree(SALIDA, ignore_errors=True)
         acabar(tmp / "Xerea[wght].ttf", SALIDA / "variable" / "Xerea[wght].ttf", "Regular", True)
-        for estilo in PESOS:
+        for estilo in SUELTAS:
             for t in ("ttf", "otf"):
                 acabar(tmp / t / f"Xerea-{estilo}.{t}", SALIDA / t / f"Xerea-{estilo}.{t}", estilo)
     for r in sorted(SALIDA.rglob("*.*")):

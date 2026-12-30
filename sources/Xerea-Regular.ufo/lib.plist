@@ -323,6 +323,7 @@
       <string>cent</string>
       <string>sterling</string>
       <string>yen</string>
+      <string>uni20B9</string>
       <string>uni20BF</string>
       <string>uni20B2</string>
       <string>uni20B1</string>
@@ -438,6 +439,7 @@
       <string>uni2009</string>
       <string>uni200A</string>
       <string>uni202F</string>
+      <string>uni2028</string>
       <string>uni2007</string>
       <string>uni2008</string>
     </array>
@@ -1223,6 +1225,8 @@
       <string>base</string>
       <key>uni2016</key>
       <string>base</string>
+      <key>uni2028</key>
+      <string>base</string>
       <key>uni202F</key>
       <string>base</string>
       <key>uni2070</key>
@@ -1266,6 +1270,8 @@
       <key>uni20B1</key>
       <string>base</string>
       <key>uni20B2</key>
+      <string>base</string>
+      <key>uni20B9</key>
       <string>base</string>
       <key>uni20BD</key>
       <string>base</string>

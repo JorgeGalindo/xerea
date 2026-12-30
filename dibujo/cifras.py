@@ -21,11 +21,12 @@ def dos(p):
     v = p.v
     W, V, x = p.w(276, 300), p.V, p.w(276, 300) - p.V
     _, ya, yi, yb = p.arriba
-    m, k, fuera, dentro = 1.6, 0.36, 104, v(84, 74)
+    m, k, fuera = 1.6, 0.36, 104
     s = math.hypot(1, m)
     pie = p.T + 6                                       # el pie sube un poco en vertical, a la izquierda
     g = p.asta * v(82, 120) - 6 / m                     # lo que mide la diagonal en horizontal
     yr, yx = p.T + (W - g) * m, pie + x * m             # dónde se juntan la diagonal y el costado, fuera y dentro
+    dentro = min(v(84, 74), yb - yx - 12)               # en las cifras pequeñas no cabe la curva entera
     t = cima(Trazo().m(0, APERTURA[0]).l(0, ya), p, 0, W)
     t.l(W, yr + fuera).c(W, yr + fuera * k, W - fuera / s * k, yr - fuera * m / s * k, W - fuera / s, yr - fuera * m / s)
     t.l(g, p.T, W, p.T, W, 0, 0, 0, 0, pie, x - dentro / s, yx - dentro * m / s)

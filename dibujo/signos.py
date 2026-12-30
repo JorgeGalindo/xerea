@@ -9,7 +9,7 @@ import math
 from .cifras import CIFRAS, corte
 from .acentos import onda
 from .letras import APERTURA, A, B, C, G, M, N, O, P, R, S, S_redonda, T, W, Y, _ce, _ce_dentro, boveda, cima
-from .medidas import ALTO as H, CENTRO, LINEA_ALTA, SOBRA
+from .medidas import ALTO as H, CENTRO, LINEA_ALTA, LINEA_BAJA, SOBRA
 from .trazo import Trazo
 
 caja = lambda x0, y0, x1, y1, hueco=False: Trazo().caja(x0, y0, x1, y1, hueco)
@@ -510,6 +510,17 @@ def yen(p):
     return t.mas(caja(k, 220, W - k, 220 + m), caja(k, 104, W - k, 104 + m)), W
 
 
+def rupia(p):
+    """La R sin asta, con dos palos. El segundo va en la línea de la E, y el ojo se cierra en la de la R."""
+    v = p.v
+    W, V, h = p.w(292, 316), p.V, v(96, 136)              # h, lo que mide la pata tumbada
+    x, y0, y1, r = W - v(36, 30), LINEA_BAJA - p.B / 2, LINEA_BAJA + p.B / 2, H - p.T
+    t = Trazo().m(0, H).l(W, H, W, r, x - 14, r).c(x - 5, r - 22, x, r - 46, x, r - 74).l(x, y0 + p.cy)
+    t.q(x - p.cx, y0, "v", p.kv, p.kh).l(h, y0, W, 0, W - h, 0, 0, y0, 0, y1, x - V - p.ix, y1)
+    t.q(x - V, y1 + p.iy, "h", p.kh, p.kv).l(x - V, r - p.iy).q(x - V - p.ix, r, "v", p.kv, p.kh).l(0, r).z()
+    return t.mas(caja(0, LINEA_ALTA - p.B / 2, W, LINEA_ALTA + p.B / 2)), W
+
+
 def _barras(f, *ys, sale=30, n=46, g=54, hasta=None):
     """Una letra atravesada por rayas a las alturas que se digan: ₦, ₩, ₱… Por la derecha salen lo
     mismo que por la izquierda, o llegan hasta donde se diga."""
@@ -607,7 +618,7 @@ SIGNOS = {
     "~": virgulilla, "≈": casi, "¬": negacion, "^": angulillo, "∞": infinito, "√": raiz, "°": grado, "ª": ordinal_a, "º": ordinal_o,
     "*": asterisco, "#": almohadilla, "%": porcien, "‰": pormil, "&": ampersand, "@": arroba, "©": copyright_, "®": registrada, "℗": fonograma,
     "™": marca, "№": numero, "§": parrafo, "¶": calderon, "†": daga, "‡": doble_daga, "€": euro, "$": dolar, "¢": centavo, "£": libra,
-    "¥": yen, "₿": bitcoin, "₲": guarani, "₱": _barras(P, 560, 460), "₩": _barras(W, 400, 290, sale=14), "₦": _barras(N, 424, 286),
+    "¥": yen, "₹": rupia, "₿": bitcoin, "₲": guarani, "₱": _barras(P, 560, 460), "₩": _barras(W, 400, 290, sale=14), "₦": _barras(N, 424, 286),
     "₽": _barras(P, 100, sale=50, n=54, g=66, hasta=lambda p: p.V + p.v(92, 84)), "→": flecha_derecha, "←": espejo(flecha_derecha), "↑": flecha_arriba, "↓": flecha_abajo,
     "↔": flecha_doble, "↕": flecha_doble_vertical, "↗": flecha_diagonal(45), "↖": flecha_diagonal(135), "↙": flecha_diagonal(225),
     "↘": flecha_diagonal(315), "◌": circulo_de_puntos,

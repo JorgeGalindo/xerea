@@ -6,6 +6,7 @@
       <labelname xml:lang="es">Peso</labelname>
       <map input="400" output="76"/>
       <map input="500" output="92"/>
+      <map input="600" output="102"/>
       <map input="700" output="112"/>
     </axis>
   </axes>
@@ -26,17 +27,22 @@
     </source>
   </sources>
   <instances>
-    <instance name="Xerea Regular" familyname="Xerea" stylename="Regular" postscriptfontname="Xerea-Regular" stylemapfamilyname="Xerea" stylemapstylename="regular">
+    <instance name="Xerea Regular" familyname="Xerea" stylename="Regular" filename="instances/Xerea-Regular.ufo" postscriptfontname="Xerea-Regular" stylemapfamilyname="Xerea" stylemapstylename="regular">
       <location>
         <dimension name="Weight" xvalue="76"/>
       </location>
     </instance>
-    <instance name="Xerea Medium" familyname="Xerea" stylename="Medium" postscriptfontname="Xerea-Medium" stylemapfamilyname="Xerea Medium" stylemapstylename="regular">
+    <instance name="Xerea Medium" familyname="Xerea" stylename="Medium" filename="instances/Xerea-Medium.ufo" postscriptfontname="Xerea-Medium" stylemapfamilyname="Xerea Medium" stylemapstylename="regular">
       <location>
         <dimension name="Weight" xvalue="92"/>
       </location>
     </instance>
-    <instance name="Xerea Bold" familyname="Xerea" stylename="Bold" postscriptfontname="Xerea-Bold" stylemapfamilyname="Xerea" stylemapstylename="bold">
+    <instance name="Xerea SemiBold" familyname="Xerea" stylename="SemiBold" filename="instances/Xerea-SemiBold.ufo" postscriptfontname="Xerea-SemiBold" stylemapfamilyname="Xerea SemiBold" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="102"/>
+      </location>
+    </instance>
+    <instance name="Xerea Bold" familyname="Xerea" stylename="Bold" filename="instances/Xerea-Bold.ufo" postscriptfontname="Xerea-Bold" stylemapfamilyname="Xerea" stylemapstylename="bold">
       <location>
         <dimension name="Weight" xvalue="112"/>
       </location>

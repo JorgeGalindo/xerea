@@ -1,0 +1,6 @@
+# Para construir con la herramienta de Google Fonts: gftools builder sources/config.yaml
+# To build with Google Fonts' own tool. The files in fonts/ come from construye.py, which starts from the same UFOs.
+sources:
+  - Xerea.designspace
+familyName: Xerea
+autohintTTF: false
