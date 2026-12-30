@@ -6,16 +6,18 @@
 
 Xerea es una tipografía libre de mayúsculas, sacada de las placas azules de cerámica de las calles de València. Sale de la letra de A redonda, la más repetida: la llevan 33 de las 53 placas que fotografiamos. La Xerea es un barrio de Ciutat Vella.
 
-Tiene tres gruesos y una fuente variable con todos los de en medio. La variable lleva además una parada en el 600, la Semigruesa, para que no falte ningún paso de la escala habitual.
+Tiene cuatro gruesos y una fuente variable con todos los de en medio.
 
-![Los tres gruesos, el abecedario y las cifras](documentation/muestra.png)
+**Hecha con IA.** Claude, el modelo de IA de Anthropic, escribió el programa que dibuja las letras y les pone el espaciado. Jorge Galindo hizo las fotos y tomó las decisiones principales del diseño.
+
+![Los cuatro gruesos, el abecedario y las cifras](documentation/muestra.png)
 
 | Archivo | Qué es |
 |---|---|
 | `fonts/variable/Xerea[wght].ttf` | La variable, de 400 a 700 |
-| `fonts/ttf/` | Regular (Normal), Medium (Media) y Bold (Gruesa), en TrueType |
-| `fonts/otf/` | Las mismas en OpenType, con curvas PostScript y hinting |
-| `fonts/webfonts/` | Las cuatro en WOFF2. La variable ocupa 21 KB |
+| `fonts/ttf/` | Regular (Normal), Medium (Media), SemiBold (Semigruesa) y Bold (Gruesa), en TrueType |
+| `fonts/otf/` | Las mismas cuatro en OpenType, con curvas PostScript y hinting |
+| `fonts/webfonts/` | Las cinco en WOFF2. La variable ocupa 21 KB |
 | `sources/` | Los dos dibujos en UFO y el designspace |
 
 Para instalarla basta con una de las tres carpetas, `fonts/ttf/`, `fonts/otf/` o `fonts/variable/`. Las fuentes se llaman igual en las tres, así que no hay que instalar más de una.
@@ -65,7 +67,7 @@ python pruebas.py
 
 `construye.py` dibuja las letras, escribe `sources/` y compila `fonts/`. Tarda unos segundos, y el mismo dibujo da siempre los mismos archivos. Quien prefiera corregir los UFO a mano, en un programa de tipografía, los compila con `python construye.py --desde-ufo`. También se construyen con la herramienta de Google Fonts: `gftools builder sources/config.yaml`.
 
-`pruebas.py` comprueba las lenguas, las funciones OpenType, que no choque ninguna pareja y que los tres gruesos casen con la variable. Las fuentes se revisan también con [Fontspector](https://github.com/fonttools/fontspector) y los requisitos de Google Fonts. Se deja fuera una comprobación, `alt_caron`: aquí las minúsculas salen en mayúscula, así que la `ď` y la `ť` llevan el anticircunflejo de la `Ď` y la `Ť`.
+`pruebas.py` comprueba las lenguas, las funciones OpenType, que no choque ninguna pareja y que los cuatro gruesos casen con la variable. Las fuentes se revisan también con [Fontspector](https://github.com/fonttools/fontspector) y los requisitos de Google Fonts. Se deja fuera una comprobación, `alt_caron`: aquí las minúsculas salen en mayúscula, así que la `ď` y la `ť` llevan el anticircunflejo de la `Ď` y la `Ť`.
 
 ## Para colaborar
 

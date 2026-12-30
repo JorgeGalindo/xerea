@@ -17,15 +17,14 @@ from .acentos import ACENTOS
 from .cifras import CIFRAS
 from .latinas import LATINAS, raya_oblicua
 from .letras import ALFABETO, S_redonda, W_cruzada
-from .medidas import ALTO as H, ASTA, CENTRO, GRUESA, MEDIA, NORMAL, SOBRA
+from .medidas import ALTO as H, ASTA, CENTRO, GRUESA, MEDIA, NORMAL, SEMIGRUESA, SOBRA
 from .signos import SIGNOS, _pequena, dolar_redondo
 from .trazo import Trazo
 
-VERSION = "2.010"
+VERSION = "2.100"
 DERECHOS = "Copyright 2026 The Xerea Project Authors (https://github.com/JorgeGalindo/xerea)"   # quiénes son, en AUTHORS.txt
 FAMILIA = "Xerea"
-# Los gruesos que se eligieron son tres. El 600 es una parada más de la variable, porque Google Fonts las pide todas.
-ESTILOS = [("Regular", 400, ASTA[0]), ("Medium", 500, MEDIA), ("SemiBold", 600, (MEDIA + ASTA[1]) / 2), ("Bold", 700, ASTA[1])]
+ESTILOS = [("Regular", 400, ASTA[0]), ("Medium", 500, MEDIA), ("SemiBold", 600, SEMIGRUESA), ("Bold", 700, ASTA[1])]
 ASCENDENTE, DESCENDENTE = 950, -250          # 1200 en total, con las mayúsculas en el centro
 
 MARCAS = {0x300: "gravecomb", 0x301: "acutecomb", 0x303: "tildecomb", 0x323: "dotbelowcomb"}
@@ -460,8 +459,8 @@ def informacion(u, i, P):
     f.openTypeNameDesignerURL = "https://jorgegalindo.eu/xerea"
     f.openTypeNameManufacturer = "Jorge Galindo"
     f.openTypeNameManufacturerURL = "https://jorgegalindo.eu"
-    f.openTypeNameDescription = ("Una tipografía de mayúsculas sacada de las placas azules de cerámica de las calles de València. "
-                                 "An all-caps typeface drawn from the blue ceramic street plates of València.")
+    f.openTypeNameDescription = ("Mayúsculas de las placas azules de las calles de València, dibujadas con IA (Claude, de Anthropic). "
+                                 "All-caps typeface from València’s blue street plates, drawn with AI (Claude, by Anthropic).")
     f.openTypeNameLicense = ("This Font Software is licensed under the SIL Open Font License, Version 1.1. "
                              "This license is available with a FAQ at: https://openfontlicense.org")
     f.openTypeNameLicenseURL = "https://openfontlicense.org"

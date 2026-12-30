@@ -1,7 +1,7 @@
 """Construye Xerea: python construye.py
 
 1. Dibuja las letras y guarda los UFO y el designspace en sources/.
-2. Compila con fontmake la fuente variable y los tres gruesos sueltos, y pone el hinting de los OTF.
+2. Compila con fontmake la fuente variable y los cuatro gruesos sueltos, y pone el hinting de los OTF.
 3. Pone los nombres en los dos idiomas y las tablas que fontmake no escribe.
 4. Guarda TTF, OTF y WOFF2 en fonts/.
 
@@ -30,7 +30,6 @@ DESIGNSPACE = FUENTES / "Xerea.designspace"
 ES, EN = 0x0C0A, 0x0409
 EN_ESPANOL = {"Regular": "Normal", "Medium": "Media", "SemiBold": "Semigruesa", "Bold": "Gruesa"}
 PESOS = {"Regular": 400, "Medium": 500, "SemiBold": 600, "Bold": 700}
-SUELTAS = ("Regular", "Medium", "Bold")                  # la SemiBold va solo dentro de la variable
 IDIOMAS = "Latn"
 
 
@@ -62,11 +61,10 @@ def dibujar():
 def compilar(tmp):
     """La variable, los TTF y los OTF, a la vez."""
     base = [sys.executable, "-m", "fontmake", "-m", str(DESIGNSPACE), "--no-production-names", "--flatten-components", "--conversion-error", "0.0005"]
-    sueltas = f"Xerea ({'|'.join(SUELTAS)})"
     tareas = [
         base + ["-o", "variable", "--output-path", str(tmp / "Xerea[wght].ttf")],
-        base + ["-o", "ttf", "-i", sueltas, "--output-dir", str(tmp / "ttf")],
-        base + ["-o", "otf", "-i", sueltas, "--output-dir", str(tmp / "otf"), "--optimize-cff", "1"],
+        base + ["-o", "ttf", "-i", "--output-dir", str(tmp / "ttf")],
+        base + ["-o", "otf", "-i", "--output-dir", str(tmp / "otf"), "--optimize-cff", "1"],
     ]
     def corre(t):
         r = subprocess.run(t, capture_output=True, text=True, cwd=tmp)
@@ -91,12 +89,12 @@ def nombres(f, estilo, variable):
     """Los nombres en español, al lado de los ingleses."""
     n, es = f["name"], EN_ESPANOL[estilo]
     pon = lambda texto, i: n.setName(texto, i, 3, 1, ES)
-    if estilo == "Medium" and not variable:
-        pon("Xerea Media", 1)
+    if estilo in ("Medium", "SemiBold") and not variable:   # en los programas viejos cada una es una familia aparte
+        pon(f"Xerea {es}", 1)
         pon("Normal", 2)
         pon("Xerea", 16)
         pon(es, 17)
-        pon("Xerea Media", 4)
+        pon(f"Xerea {es}", 4)
     else:
         pon("Xerea", 1)
         pon(es, 2)
@@ -200,7 +198,7 @@ def main():
             list(ex.map(ajustar, sorted((tmp / "otf").glob("*.otf"))))
         shutil.rmtree(SALIDA, ignore_errors=True)
         acabar(tmp / "Xerea[wght].ttf", SALIDA / "variable" / "Xerea[wght].ttf", "Regular", True)
-        for estilo in SUELTAS:
+        for estilo in PESOS:
             for t in ("ttf", "otf"):
                 acabar(tmp / t / f"Xerea-{estilo}.{t}", SALIDA / t / f"Xerea-{estilo}.{t}", estilo)
     for r in sorted(SALIDA.rglob("*.*")):

@@ -1,5 +1,13 @@
 # Cambios · Changelog
 
+## 2.100 · 30-12-2026
+
+- Un cuarto grueso, la Semigruesa (SemiBold, 600), con sus archivos sueltos. En la 2.010 solo estaba dentro de la variable.
+- La Media es algo más fina, para que el trazo engorde siempre lo mismo de un grueso al siguiente, alrededor de un 14 %. La Normal y la Gruesa no cambian.
+- El archivo de autores, la guía y los datos de la fuente dicen que está hecha con IA.
+
+*A fourth weight, SemiBold (600), with its own files; in 2.010 it was only inside the variable font. Medium is slightly lighter, so that each weight is about 14% heavier than the one before. Regular and Bold have not changed. The authors file, the README and the font’s own metadata now say that it was made with AI.*
+
 ## 2.010 · 30-12-2026
 
 - El signo de la rupia, ₹.

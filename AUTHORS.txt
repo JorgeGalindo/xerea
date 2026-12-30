@@ -1,3 +1,9 @@
-# Quien tiene los derechos de Xerea. Son «The Xerea Project Authors» de la licencia.
-# Copyright holders of Xerea: the “Xerea Project Authors” named in the licence.
+# Los autores de Xerea. Son «The Xerea Project Authors» de la licencia, los que tienen los derechos.
+# The authors of Xerea: the “Xerea Project Authors” named in the licence, who hold the copyright.
 Jorge Galindo <https://jorgegalindo.eu>
+
+# Hecha con IA · Made with AI
+Claude, el modelo de IA de Anthropic, escribió el programa que dibuja las letras y les pone el espaciado. Jorge Galindo
+tomó las decisiones principales del diseño. Una IA no puede tener derechos de autor, y por eso Claude no está en la lista.
+Claude, Anthropic’s AI model, wrote the program that draws and spaces the letters. Jorge Galindo made the main design
+decisions. An AI cannot hold copyright, so Claude is not on the list above.

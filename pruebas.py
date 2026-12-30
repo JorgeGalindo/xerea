@@ -1,8 +1,9 @@
 """Comprueba las fuentes de fonts/: python pruebas.py
 
 Acaba con un error si algo no está bien. Mira las letras de cada lengua, las funciones OpenType,
-que ninguna pareja se toque, que los tres gruesos casen con la variable y los datos de la licencia.
+que ninguna pareja se toque, que los cuatro gruesos casen con la variable y los datos de la licencia.
 """
+import concurrent.futures
 import itertools
 import pathlib
 import sys
@@ -14,7 +15,8 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
 FUENTES = pathlib.Path(__file__).resolve().parent / "fonts"
-ESTILOS = {"Regular": 400, "Medium": 500, "Bold": 700}
+VARIABLE = FUENTES / "variable" / "Xerea[wght].ttf"
+ESTILOS = {"Regular": 400, "Medium": 500, "SemiBold": 600, "Bold": 700}
 
 LENGUAS = {
     "castellano": "ABCDEFGHIJKLMNÑOPQRSTUVWXYZÁÉÍÓÚÜ¿?¡!«»—",
@@ -137,28 +139,35 @@ def datos(f, nombre):
     afirma(min(g.yMin for g in con_dibujo) >= -o.usWinDescent, f"{nombre}: algo se sale del renglón por abajo")
 
 
+def grueso(estilo):
+    """Un grueso entero. Devuelve lo que falla y una línea con lo que trae."""
+    fallos.clear()
+    peso, ruta = ESTILOS[estilo], FUENTES / "ttf" / f"Xerea-{estilo}.ttf"
+    f = TTFont(ruta)
+    F = Fuente(f).abre(ruta)
+    letras(F, estilo)
+    funciones(F, estilo)
+    parejas(F, estilo)
+    datos(f, estilo)
+    afirma(f["OS/2"].usWeightClass == peso, f"{estilo}: el grueso no es {peso}")
+    v = instantiateVariableFont(TTFont(VARIABLE), {"wght": peso})
+    for g in f.getGlyphOrder():
+        a, b = f["hmtx"][g][0], v["hmtx"][g][0]
+        afirma(abs(a - b) <= 1, f"{estilo}: {g} mide {a} suelta y {b} en la variable")
+    t = TTFont(FUENTES / "otf" / f"Xerea-{estilo}.otf")
+    afirma(t.getGlyphOrder() == f.getGlyphOrder(), f"{estilo}: el OTF no tiene los mismos dibujos")
+    return list(fallos), f"{estilo}: {len(f.getGlyphOrder())} dibujos, {len(F.mapa)} caracteres"
+
+
 def main():
-    variable = FUENTES / "variable" / "Xerea[wght].ttf"
-    paradas = [i.coordinates["wght"] for i in TTFont(variable)["fvar"].instances]
-    afirma(paradas == [400, 500, 600, 700], f"variable: las paradas son {paradas}")
-    datos(TTFont(variable), "variable")
-    for estilo, peso in ESTILOS.items():
-        ruta = FUENTES / "ttf" / f"Xerea-{estilo}.ttf"
-        f = TTFont(ruta)
-        F = Fuente(f).abre(ruta)
-        letras(F, estilo)
-        funciones(F, estilo)
-        parejas(F, estilo)
-        datos(f, estilo)
-        afirma(f["OS/2"].usWeightClass == peso, f"{estilo}: el grueso no es {peso}")
-        v = instantiateVariableFont(TTFont(variable), {"wght": peso})
-        for g in f.getGlyphOrder():
-            a, b = f["hmtx"][g][0], v["hmtx"][g][0]
-            afirma(abs(a - b) <= 1, f"{estilo}: {g} mide {a} suelta y {b} en la variable")
-        for ext in ("otf",):
-            t = TTFont(FUENTES / ext / f"Xerea-{estilo}.{ext}")
-            afirma(t.getGlyphOrder() == f.getGlyphOrder(), f"{estilo}: el OTF no tiene los mismos dibujos")
-        print(f"{estilo}: {len(f.getGlyphOrder())} dibujos, {len(F.mapa)} caracteres")
+    v = TTFont(VARIABLE)
+    paradas = [i.coordinates["wght"] for i in v["fvar"].instances]
+    afirma(paradas == list(ESTILOS.values()), f"variable: las paradas son {paradas}")
+    datos(v, "variable")
+    with concurrent.futures.ProcessPoolExecutor() as ex:     # los cuatro a la vez
+        for mal, linea in ex.map(grueso, ESTILOS):
+            fallos.extend(mal)
+            print(linea)
     for x in fallos[:60]:
         print("  mal:", x)
     print("Todo bien." if not fallos else f"{len(fallos)} cosas mal.")

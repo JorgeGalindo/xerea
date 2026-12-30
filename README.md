@@ -6,16 +6,18 @@
 
 Xerea is a free, open-source, all-caps typeface drawn from the blue ceramic street plates of València. It comes from the letter with a round A, the most common one: 33 of the 53 plates we photographed carry it. La Xerea is one of the neighbourhoods of the old town.
 
-It has three weights and a variable font that covers everything in between. The variable font also has a named SemiBold (600), so that no step of the usual scale is missing.
+It has four weights, from Regular to Bold, and a variable font that covers everything in between.
 
-![The three weights, the alphabet and the figures](documentation/muestra.png)
+**Made with AI.** Claude, Anthropic’s AI model, wrote the program that draws and spaces the letters. Jorge Galindo took the photographs and made the main design decisions.
+
+![The four weights, the alphabet and the figures](documentation/muestra.png)
 
 | File | Contents |
 |---|---|
 | `fonts/variable/Xerea[wght].ttf` | Variable font, 400 to 700 |
-| `fonts/ttf/` | Regular, Medium and Bold, TrueType |
-| `fonts/otf/` | Regular, Medium and Bold, OpenType with PostScript curves and hinting |
-| `fonts/webfonts/` | All four in WOFF2. The variable font is 21 KB |
+| `fonts/ttf/` | Regular, Medium, SemiBold and Bold, TrueType |
+| `fonts/otf/` | The same four in OpenType, with PostScript curves and hinting |
+| `fonts/webfonts/` | All five in WOFF2. The variable font is 21 KB |
 | `sources/` | Two UFO masters and the designspace |
 
 To install it, use only one of `fonts/ttf/`, `fonts/otf/` or `fonts/variable/`. They share the same name.
@@ -79,4 +81,4 @@ Copyright 2026 The Xerea Project Authors (https://github.com/JorgeGalindo/xerea)
 
 This Font Software is licensed under the [SIL Open Font License, Version 1.1](OFL.txt), with no reserved font name. You can use Xerea in any work, including commercial work, and you can modify it and share it under the same licence. The programs in this repository have the same licence.
 
-Designed by Jorge Galindo with Claude, Anthropic’s AI model, which wrote the program that draws the letters. València, December 2026.
+Designed by Jorge Galindo with Claude. València, December 2026.

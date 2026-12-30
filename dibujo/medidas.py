@@ -1,7 +1,7 @@
 """Las medidas de Xerea, en los dos gruesos que se dibujan: la Normal y la Gruesa.
 
-Todo lo que cambia con el peso está aquí como una pareja (Normal, Gruesa). La Media sale de mezclar
-las dos. Las letras de letras.py solo piden estas medidas; no llevan números sueltos de grosor.
+Todo lo que cambia con el peso está aquí como una pareja (Normal, Gruesa). La Media y la
+Semigruesa salen de mezclar las dos. Las letras de letras.py solo piden estas medidas; no llevan números sueltos de grosor.
 """
 ALTO = 700          # la mayúscula
 SOBRA = 9           # lo que las redondas pasan de la línea, arriba y abajo
@@ -9,7 +9,7 @@ LINEA_ALTA = 445    # 64 %: la E, la F, el 3, el 5, el 6, el 8, la & y el €
 LINEA_BAJA = 255    # 36 %: la A, la B, la G, la H, la K, la P, la R, la Y, el 4 y el 9
 CENTRO = 352        # la S, la X, el guion y los demás signos
 ASTA = (76, 112)    # el trazo de pie, que da nombre a los dos gruesos
-MEDIA = 92          # el de la Media: la raíz de 76 × 112, para que los dos saltos sean iguales
+MEDIA, SEMIGRUESA = 86, 98      # los de en medio: de un grueso al siguiente el trazo engorda lo mismo, alrededor de un 14 %
 
 
 class Medidas:
