@@ -1,6 +1,6 @@
 # Xerea
 
-[Español](LEEME.md) · [Try it and download it](https://jorgegalindo.eu/xerea/) · [Construction plates](https://jorgegalindo.eu/xerea/laminas/)
+[Español](LEEME.md) · [Try it and download it](https://jorgegalindo.eu/xerea/) · [Construction plates](https://jorgegalindo.eu/xerea/laminas/) · [En valencià](https://jorgegalindo.eu/xerea/val/)
 
 ![The word Xerea in outline, with its nodes, handles and curvature](documentation/xerea.svg)
 
@@ -53,7 +53,7 @@ The drawing is a Python program. Each letter is a function that takes a weight a
 
 Code and comments are in Spanish.
 
-Every middle stroke sits on one of two lines, 445 or 255 units high in a cap height of 700. E, F, 3, 5, 6 and 8 use the upper one, and A, B, G, H, K, P, R, Y, 4 and 9 the lower one. Any new letter has to follow this rule. The [plates](https://jorgegalindo.eu/xerea/laminas/) show the rest of the measurements, and there is a [PDF](documentation/Xerea-laminas.pdf) with one plate per page. Both are in Spanish.
+Every middle stroke sits on one of two lines, 445 or 255 units high in a cap height of 700. E, F, 3, 5, 6 and 8 use the upper one, and A, B, G, H, K, P, R, Y, 4 and 9 the lower one. Any new letter has to follow this rule. The [plates](https://jorgegalindo.eu/xerea/laminas/) show the rest of the measurements, and there is a [PDF](documentation/Xerea-laminas.pdf) with one plate per page. Both are in Spanish and in Valencian ([plates](https://jorgegalindo.eu/xerea/val/lamines/), [PDF](documentation/Xerea-lamines.pdf)).
 
 ## Building
 

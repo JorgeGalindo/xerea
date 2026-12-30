@@ -1,6 +1,6 @@
 # Xerea
 
-[English](README.md) · [Probarla y descargarla](https://jorgegalindo.eu/xerea/) · [Las láminas](https://jorgegalindo.eu/xerea/laminas/)
+[English](README.md) · [Probarla y descargarla](https://jorgegalindo.eu/xerea/) · [Las láminas](https://jorgegalindo.eu/xerea/laminas/) · [En valencià](https://jorgegalindo.eu/xerea/val/)
 
 ![La palabra Xerea en contorno, con sus puntos, sus tiradores y su curvatura](documentation/xerea.svg)
 
